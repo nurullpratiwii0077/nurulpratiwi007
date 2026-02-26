@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ToDo List</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+        input {
+            padding: 8px;
+            width: 250px;
+        }
+        button {
+            padding: 8px 12px;
+            margin-left: 5px;
+            cursor: pointer;
+        }
+        li {
+            list-style: none;
+            margin: 10px 0;
+        }
+        .selesai {
+            text-decoration: line-through;
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>ToDo List Sederhana</h2>
+
+    <input type="text" id="inputTugas" placeholder="Masukkan tugas...">
+    <button onclick="tambahTugas()">Tambah</button>
+
+    <ul id="daftarTugas"></ul>
+
+<script>
+let todoList = JSON.parse(localStorage.getItem("todos")) || [];
+
+function simpanData() {
+    localStorage.setItem("todos", JSON.stringify(todoList));
+}
+
+function tampilkanTugas() {
+    let daftar = document.getElementById("daftarTugas");
+    daftar.innerHTML = "";
+
+    todoList.forEach((item, index) => {
+        let li = document.createElement("li");
+
+        li.innerHTML = `
+            <span class="${item.selesai ? 'selesai' : ''}">
+                ${item.tugas}
+            </span>
+            <button onclick="toggleSelesai(${index})">✔</button>
+            <button onclick="hapusTugas(${index})">❌</button>
+        `;
+
+        daftar.appendChild(li);
+    });
+}
+
+function tambahTugas() {
+    let input = document.getElementById("inputTugas");
+    let tugasBaru = input.value.trim();
+
+    if (tugasBaru === "") {
+        alert("Tugas tidak boleh kosong!");
+        return;
+    }
+
+    todoList.push({ tugas: tugasBaru, selesai: false });
+    input.value = "";
+
+    simpanData();
+    tampilkanTugas();
+}
+
+function toggleSelesai(index) {
+    todoList[index].selesai = !todoList[index].selesai;
+    simpanData();
+    tampilkanTugas();
+}
+
+function hapusTugas(index) {
+    todoList.splice(index, 1);
+    simpanData();
+    tampilkanTugas();
+}
+
+tampilkanTugas();
+</script>
+
+</body>
+</html>
