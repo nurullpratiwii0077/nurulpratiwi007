@@ -65,6 +65,10 @@ function tampilkanTugas(){
 let daftar = document.getElementById("daftarTugas");
 daftar.innerHTML="";
 
+if(todoList.length === 0){
+daftar.innerHTML="<p>Tidak ada tugas</p>";
+}
+
 todoList.forEach((item,index)=>{
 
 let li=document.createElement("li");
