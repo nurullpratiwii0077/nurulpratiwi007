@@ -30,7 +30,6 @@ li{
     text-decoration:line-through;
     color:gray;
 }
-
 </style>
 
 </head>
@@ -119,10 +118,12 @@ tampilkanTugas();
 
 function hapusTugas(index){
 
+if(confirm("Yakin ingin menghapus tugas ini?")){
 todoList.splice(index,1);
 
 simpanData();
 tampilkanTugas();
+}
 
 }
 
